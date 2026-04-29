@@ -11,6 +11,7 @@ export interface Course {
   rating: number;
   enrolled: number;
   chapters: Chapter[];
+  knowledgePoints: string[];
 }
 
 export interface Chapter {
@@ -48,6 +49,16 @@ export const courses: Course[] = [
     coverImage: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=React%20course%20cover%20image%2C%20modern%20design%2C%20blue%20theme&image_size=landscape_16_9',
     rating: 4.8,
     enrolled: 1200,
+    knowledgePoints: [
+      'React 核心概念与设计思想',
+      'JSX 语法与组件化开发',
+      'Props 和 State 的使用',
+      '生命周期钩子函数',
+      'Hooks 的使用（useState、useEffect等）',
+      'React Router 路由管理',
+      'Redux 状态管理',
+      '组件性能优化'
+    ],
     chapters: [
       {
         id: '1-1',
@@ -111,6 +122,15 @@ export const courses: Course[] = [
     coverImage: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=TypeScript%20course%20cover%20image%2C%20modern%20design%2C%20blue%20and%20yellow%20theme&image_size=landscape_16_9',
     rating: 4.9,
     enrolled: 850,
+    knowledgePoints: [
+      'TypeScript 类型系统详解',
+      '接口与类型别名的使用',
+      '泛型编程',
+      '装饰器模式',
+      '类型推断与类型守卫',
+      'TypeScript 与 React 结合使用',
+      '最佳实践与代码规范'
+    ],
     chapters: [
       {
         id: '2-1',
@@ -137,6 +157,15 @@ export const courses: Course[] = [
     coverImage: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Node.js%20course%20cover%20image%2C%20modern%20design%2C%20green%20theme&image_size=landscape_16_9',
     rating: 4.7,
     enrolled: 920,
+    knowledgePoints: [
+      'Node.js 事件循环与异步编程',
+      'Express 框架核心功能',
+      'RESTful API 设计',
+      '数据库连接与 ORM',
+      '中间件开发',
+      '身份验证与授权',
+      '性能优化与部署'
+    ],
     chapters: [
       {
         id: '3-1',
@@ -163,6 +192,15 @@ export const courses: Course[] = [
     coverImage: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Python%20data%20analysis%20course%20cover%20image%2C%20modern%20design%2C%20purple%20theme&image_size=landscape_16_9',
     rating: 4.6,
     enrolled: 780,
+    knowledgePoints: [
+      'NumPy 数组操作与数值计算',
+      'Pandas 数据清洗与处理',
+      '数据可视化（Matplotlib/Seaborn）',
+      '数据探索性分析（EDA）',
+      '统计分析基础',
+      '时间序列分析',
+      '机器学习入门'
+    ],
     chapters: [
       {
         id: '4-1',
@@ -189,6 +227,15 @@ export const courses: Course[] = [
     coverImage: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Docker%20course%20cover%20image%2C%20modern%20design%2C%20orange%20theme&image_size=landscape_16_9',
     rating: 4.8,
     enrolled: 650,
+    knowledgePoints: [
+      'Docker 核心概念与架构',
+      'Docker 镜像管理',
+      '容器编排与 Docker Compose',
+      'Dockerfile 最佳实践',
+      '容器网络与存储',
+      'Kubernetes 入门',
+      'CI/CD 集成'
+    ],
     chapters: [
       {
         id: '5-1',
@@ -215,6 +262,15 @@ export const courses: Course[] = [
     coverImage: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=React%20Native%20course%20cover%20image%2C%20modern%20design%2C%20red%20theme&image_size=landscape_16_9',
     rating: 4.7,
     enrolled: 820,
+    knowledgePoints: [
+      'React Native 核心组件',
+      '跨平台开发最佳实践',
+      '原生模块桥接',
+      '状态管理与数据流',
+      'UI/UX 设计模式',
+      '性能优化策略',
+      '应用打包与发布'
+    ],
     chapters: [
       {
         id: '6-1',

@@ -122,6 +122,21 @@ const CourseDetail: React.FC = () => {
                 <span className="font-medium">{course.enrolled} 人</span>
               </div>
             </div>
+            
+            {/* 知识点展示 */}
+            <div className="mb-6">
+              <h3 className="text-lg font-semibold text-gray-800 mb-3">课程知识点</h3>
+              <div className="flex flex-wrap gap-2">
+                {course.knowledgePoints.map((point, index) => (
+                  <span 
+                    key={index}
+                    className="bg-blue-50 text-blue-700 px-3 py-1 rounded-full text-sm font-medium border border-blue-100"
+                  >
+                    {point}
+                  </span>
+                ))}
+              </div>
+            </div>
             <div className="flex space-x-4">
               <button className="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors font-medium">
                 立即报名

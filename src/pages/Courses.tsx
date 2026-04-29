@@ -27,7 +27,7 @@ const Courses: React.FC = () => {
   return (
     <div className="space-y-8">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center space-y-4 md:space-y-0">
-        <h1 className="text-3xl font-bold text-gray-800">课程中心</h1>
+        <h1 className="text-3xl font-bold text-gray-800">课程</h1>
         <div className="relative w-full md:w-64">
           <input
             type="text"

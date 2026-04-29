@@ -12,7 +12,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
     <div className="flex flex-col min-h-screen bg-gray-50">
       <header className="bg-white shadow-sm">
         <div className="container mx-auto px-4 py-4 flex justify-between items-center">
-          <h1 className="text-2xl font-bold text-blue-600">React App</h1>
+          <h1 className="text-2xl font-bold text-blue-600">Python数据分析在线教育平台</h1>
           <nav>
             <ul className="flex space-x-6">
               <li>
@@ -28,7 +28,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
                   to="/courses"
                   className={`${location.pathname === '/courses' || location.pathname.startsWith('/courses/') ? 'text-blue-600 font-medium' : 'text-gray-600 hover:text-blue-600'}`}
                 >
-                  课程中心
+                  课程
                 </Link>
               </li>
               <li>
@@ -36,7 +36,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
                   to="/exercises"
                   className={`${location.pathname === '/exercises' || location.pathname.startsWith('/exercises/') ? 'text-blue-600 font-medium' : 'text-gray-600 hover:text-blue-600'}`}
                 >
-                  练习模块
+                  练习
                 </Link>
               </li>
               <li>
@@ -44,18 +44,10 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
                   to="/assessments"
                   className={`${location.pathname === '/assessments' || location.pathname.startsWith('/assessments/') ? 'text-blue-600 font-medium' : 'text-gray-600 hover:text-blue-600'}`}
                 >
-                  测评系统
+                  测评
                 </Link>
               </li>
-              <li>
-                <Link
-                  to="/assessment-results"
-                  className={`${location.pathname === '/assessment-results' ? 'text-blue-600 font-medium' : 'text-gray-600 hover:text-blue-600'}`}
-                >
-                  成绩管理
-                </Link>
-              </li>
-              <li>
+<li>
                 <Link
                   to="/achievements"
                   className={`${location.pathname === '/achievements' ? 'text-blue-600 font-medium' : 'text-gray-600 hover:text-blue-600'}`}
@@ -65,18 +57,35 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
               </li>
               <li>
                 <Link
-                  to="/about"
-                  className={`${location.pathname === '/about' ? 'text-blue-600 font-medium' : 'text-gray-600 hover:text-blue-600'}`}
+                  to="/training"
+                  className={`${location.pathname === '/training' ? 'text-blue-600 font-medium' : 'text-gray-600 hover:text-blue-600'}`}
                 >
-                  关于
+                  实战训练营
                 </Link>
               </li>
               <li>
                 <Link
-                  to="/contact"
-                  className={`${location.pathname === '/contact' ? 'text-blue-600 font-medium' : 'text-gray-600 hover:text-blue-600'}`}
+                  to="/data-analysis-tech"
+                  className={`${location.pathname === '/data-analysis-tech' ? 'text-blue-600 font-medium' : 'text-gray-600 hover:text-blue-600'}`}
                 >
-                  联系
+                  数据分析技术
+                </Link>
+              </li>
+
+              <li>
+                <Link
+                  to="/login"
+                  className={`${location.pathname === '/login' ? 'text-blue-600 font-medium' : 'text-gray-600 hover:text-blue-600'}`}
+                >
+                  登录
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/register"
+                  className={`${location.pathname === '/register' ? 'text-blue-600 font-medium' : 'text-gray-600 hover:text-blue-600'}`}
+                >
+                  注册
                 </Link>
               </li>
             </ul>
@@ -88,7 +97,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
       </main>
       <footer className="bg-gray-800 text-white py-6">
         <div className="container mx-auto px-4 text-center">
-          <p>&copy; {new Date().getFullYear()} React App. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} Python数据分析在线教育平台. All rights reserved.</p>
         </div>
       </footer>
     </div>

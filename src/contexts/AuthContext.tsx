@@ -1,7 +1,9 @@
-import React, { createContext, useContext, useState, ReactNode } from 'react';
+import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import supabase from '../lib/supabase';
 
 interface User {
   email: string;
+  id: string;
 }
 
 interface AuthContextType {
@@ -28,30 +30,49 @@ interface AuthProviderProps {
 
 export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   const [user, setUser] = useState<User | null>(null);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
 
-  const signIn = async (email: string, _password: string) => {
-    setLoading(true);
-    // 模拟登录
-    setTimeout(() => {
-      setUser({ email });
+  // 监听认证状态变化
+  useEffect(() => {
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+      if (session?.user) {
+        setUser({ email: session.user.email || '', id: session.user.id });
+      } else {
+        setUser(null);
+      }
       setLoading(false);
-    }, 1000);
-    return { error: null };
+    });
+
+    // 检查当前用户
+    const checkUser = async () => {
+      const { data: { user } } = await supabase.auth.getUser();
+      if (user) {
+        setUser({ email: user.email || '', id: user.id });
+      }
+      setLoading(false);
+    };
+
+    checkUser();
+
+    return () => subscription.unsubscribe();
+  }, []);
+
+  const signIn = async (email: string, password: string) => {
+    setLoading(true);
+    const { error } = await supabase.auth.signInWithPassword({ email, password });
+    setLoading(false);
+    return { error: error ? { message: error.message } : null };
   };
 
-  const signUp = async (email: string, _password: string) => {
+  const signUp = async (email: string, password: string) => {
     setLoading(true);
-    // 模拟注册
-    setTimeout(() => {
-      setUser({ email });
-      setLoading(false);
-    }, 1000);
-    return { error: null };
+    const { error } = await supabase.auth.signUp({ email, password });
+    setLoading(false);
+    return { error: error ? { message: error.message } : null };
   };
 
   const signOut = async () => {
-    setUser(null);
+    await supabase.auth.signOut();
   };
 
   return (
